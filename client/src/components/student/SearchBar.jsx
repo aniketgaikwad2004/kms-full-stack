@@ -1,25 +1,98 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { assets } from '../../assets/assets'
 import { useNavigate } from 'react-router-dom'
+import './SearchBar.css' // Create this CSS file
 
 const SearchBar = ({ data }) => {
-
   const navigate = useNavigate()
-
   const [input, setInput] = useState(data ? data : '')
+  const [isFocused, setIsFocused] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+  const inputRef = useRef(null)
 
   const onSearchHandler = (e) => {
     e.preventDefault()
+    if (input.trim()) {
+      // Add button click animation
+      const button = e.target.querySelector('button[type="submit"]') || e.target
+      button.classList.add('search-button-click')
+      setTimeout(() => {
+        button.classList.remove('search-button-click')
+      }, 300)
+      
+      navigate('/course-list/' + input)
+    }
+  }
 
-    navigate('/course-list/' + input)
+  // Auto-focus effect when component mounts
+  useEffect(() => {
+    if (inputRef.current && data) {
+      inputRef.current.focus()
+    }
+  }, [data])
 
+  const handleFocus = () => {
+    setIsFocused(true)
+  }
+
+  const handleBlur = () => {
+    setIsFocused(false)
+  }
+
+  const handleMouseEnter = () => {
+    setIsHovered(true)
+  }
+
+  const handleMouseLeave = () => {
+    setIsHovered(false)
   }
 
   return (
-    <form onSubmit={onSearchHandler} className="max-w-xl w-full md:h-14 h-12 flex items-center bg-white border border-gray-500/20 rounded">
-      <img className="md:w-auto w-10 px-3" src={assets.search_icon} alt="search_icon" />
-      <input onChange={e => setInput(e.target.value)} value={input} type="text" className="w-full h-full outline-none text-gray-500/80" placeholder="Search for courses" />
-      <button type='submit' className="bg-blue-600 rounded text-white md:px-10 px-7 md:py-3 py-2 mx-1">Search</button>
+    <form 
+      onSubmit={onSearchHandler} 
+      className={`search-bar-container ${isFocused ? 'focused' : ''} ${isHovered ? 'hovered' : ''}`}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="search-icon-wrapper">
+        <img 
+          className="search-icon" 
+          src={assets.search_icon} 
+          alt="search_icon" 
+        />
+        {/* Animated pulse ring */}
+        <div className={`pulse-ring ${isFocused ? 'active' : ''}`}></div>
+      </div>
+      
+      <input 
+        ref={inputRef}
+        onChange={e => setInput(e.target.value)} 
+        value={input} 
+        type="text" 
+        className="search-input"
+        placeholder="Search for courses..."
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+      />
+      
+      <button 
+        type='submit' 
+        className={`search-button ${input.trim() ? 'has-text' : ''}`}
+      >
+        <span className="button-text">Search</span>
+        <span className="button-icon">🔍</span>
+        {/* Ripple effect element */}
+        <span className="button-ripple"></span>
+      </button>
+
+      {/* Floating suggestions animation */}
+      {isFocused && input.length === 0 && (
+        <div className="search-suggestions">
+          <span className="suggestion-item">Web Development</span>
+          <span className="suggestion-item">Data Science</span>
+          <span className="suggestion-item">Mobile Development</span>
+        </div>
+      )}
     </form>
   )
 }

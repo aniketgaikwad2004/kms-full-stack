@@ -1,0 +1,177 @@
+/* Smooth fade and slide animation */
+.fade-slide-in {
+  animation: fadeSlide 0.6s ease-in-out;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glassmorphism style */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.input-field {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  border-color: #ff8a00;
+  box-shadow: 0 0 5px #ff8a00;
+}
+
+.upload-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #fff7e6;
+  border: 2px dashed #ff8a00;
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+  background: #ffe3b3;
+}
+
+.preview-img {
+  width: 60px;
+  border-radius: 6px;
+}
+
+.add-course-container {
+  padding: 2rem;
+  background: linear-gradient(to right, #fffaf3, #ffedd5);
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+/* Chapter styles */
+.chapter-card {
+  background: white;
+  border-radius: 10px;
+  margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.chapter-card:hover {
+  transform: translateY(-3px);
+}
+
+.chapter-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.add-chapter-btn {
+  text-align: center;
+  background: #ff8a00;
+  color: white;
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-chapter-btn:hover {
+  background: #e67700;
+}
+
+.add-lecture-btn {
+  background: #fff8ec;
+  color: #ff8a00;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.add-lecture-btn:hover {
+  background: #ffedd5;
+}
+
+/* Button animation */
+.hover-scale {
+  transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.submit-btn {
+  background: linear-gradient(to right, #ff8a00, #ffa94d);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem 2rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(to right, #ffa94d, #ff8a00);
+}
+
+/* Popup modal */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeSlide 0.4s ease;
+}
+
+.popup-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  width: 90%;
+  max-width: 400px;
+  animation: fadeSlide 0.4s ease;
+}
+
+.popup-btn {
+  background: #ff8a00;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.close-popup {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 16px;
+  cursor: pointer;
+}

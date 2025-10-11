@@ -11,8 +11,11 @@
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.17.1",
+    "aos": "^2.3.4",
     "axios": "^1.7.8",
+    "framer-motion": "^12.23.22",
     "humanize-duration": "^3.32.1",
+    "lucide-react": "^0.544.0",
     "quill": "^2.0.3",
     "rc-progress": "^4.0.0",
     "react": "^18.3.1",
@@ -36,6 +39,6 @@
     "globals": "^15.11.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
-    "vite": "^5.4.10"
+    "vite": "^7.1.9"
   }
 }

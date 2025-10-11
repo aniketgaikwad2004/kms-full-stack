@@ -1,0 +1,335 @@
+/* 3D Course Card Container */
+.course-card-3d {
+    display: block;
+    background: rgb(207, 41, 41);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.08),
+        0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.course-card-3d:hover {
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.15),
+        0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card-inner {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+/* Image Container with 3D Effects */
+.image-container {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+}
+
+.course-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateZ(0);
+}
+
+.course-card-3d:hover .course-image {
+    transform: translateZ(10px) scale(1.1);
+    filter: brightness(0.9);
+}
+
+/* Image Overlay */
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(37, 99, 235, 0.9) 0%,
+        rgba(79, 70, 229, 0.8) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.image-overlay.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.overlay-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-weight: 600;
+    transform: translateZ(20px);
+}
+
+.view-course-text {
+    font-size: 1.1rem;
+}
+
+.arrow-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.course-card-3d:hover .arrow-icon {
+    transform: translateX(5px);
+}
+
+/* Discount Badge */
+.discount-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transform: translateZ(15px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    z-index: 2;
+}
+
+.discount-badge.pulse {
+    animation: discountPulse 2s infinite;
+}
+
+@keyframes discountPulse {
+    0%, 100% {
+        transform: translateZ(15px) scale(1);
+    }
+    50% {
+        transform: translateZ(15px) scale(1.1);
+    }
+}
+
+/* Card Content */
+.card-content {
+    padding: 20px;
+    transform-style: preserve-3d;
+}
+
+.course-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+    transform: translateZ(5px);
+}
+
+.course-card-3d:hover .course-title {
+    color: #2563eb;
+}
+
+.educator-name {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    transform: translateZ(3px);
+}
+
+/* Rating Section */
+.rating-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    transform: translateZ(5px);
+}
+
+.rating-value {
+    font-weight: 700;
+    color: #f59e0b;
+    font-size: 0.9rem;
+}
+
+.stars-container {
+    display: flex;
+    gap: 2px;
+}
+
+.star {
+    width: 16px;
+    height: 16px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+.star.bounce {
+    animation: starBounce 0.6s ease;
+}
+
+@keyframes starBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+.rating-count {
+    color: #9ca3af;
+    font-size: 0.8rem;
+}
+
+/* Price Section */
+.price-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    transform: translateZ(8px);
+}
+
+.current-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.original-price {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+/* Progress Indicator */
+.progress-indicator {
+    width: 100%;
+    height: 4px;
+    background: #e5e7eb;
+    border-radius: 2px;
+    overflow: hidden;
+    transform: translateZ(2px);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #34d399);
+    border-radius: 2px;
+    transition: width 1s ease;
+    animation: progressGlow 2s infinite;
+}
+
+@keyframes progressGlow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.8);
+    }
+}
+
+/* 3D Shadow Effect */
+.card-shadow {
+    position: absolute;
+    bottom: -10px;
+    left: 5%;
+    right: 5%;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    filter: blur(10px);
+    transform: translateZ(-10px);
+    transition: all 0.4s ease;
+    opacity: 0;
+}
+
+.course-card-3d:hover .card-shadow {
+    opacity: 1;
+    transform: translateZ(-20px) scale(0.95);
+}
+
+/* Floating Animation */
+@keyframes float {
+    0%, 100% {
+        transform: perspective(1000px) rotateX(0) rotateY(0) translateY(0);
+    }
+    50% {
+        transform: perspective(1000px) rotateX(0) rotateY(0) translateY(-10px);
+    }
+}
+
+.course-card-3d {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .course-card-3d {
+        animation: none; /* Disable float animation on mobile */
+    }
+    
+    .course-card-3d:hover {
+        transform: none; /* Disable 3D transform on mobile */
+    }
+    
+    .image-overlay {
+        display: none; /* Hide overlay on mobile for better performance */
+    }
+}
+
+/* Performance Optimization */
+@media (prefers-reduced-motion: reduce) {
+    .course-card-3d,
+    .course-image,
+    .image-overlay,
+    .discount-badge,
+    .star,
+    .progress-bar {
+        transition: none;
+        animation: none;
+    }
+    
+    .course-card-3d:hover {
+        transform: none;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .course-card-3d {
+        background: #374151;
+        color: #f9fafb;
+    }
+    
+    .course-title {
+        color: #f9fafb;
+    }
+    
+    .educator-name {
+        color: #d1d5db;
+    }
+    
+    .current-price {
+        color: #f9fafb;
+    }
+    
+    .progress-indicator {
+        background: #4b5563;
+    }
+}
