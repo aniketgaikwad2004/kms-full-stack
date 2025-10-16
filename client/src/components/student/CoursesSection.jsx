@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { motion } from 'framer-motion';
 import { AppContext } from '../../context/AppContext';
-import CourseCard from './CourseCard';
+import CourseCard from './CourseCard.jsx';
 import { Link } from 'react-router-dom';
 
 // Animation variants for scroll + hover

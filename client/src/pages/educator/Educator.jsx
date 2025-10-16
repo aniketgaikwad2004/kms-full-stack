@@ -6,7 +6,7 @@ import Footer from '../../components/educator/Footer'
 
 const Educator = () => {
     return (
-        <div className="text-default min-h-screen bg-white mt-[9.5rem]">
+        <div className="text-default min-h-screen bg-white mt-[6.5rem]">
             <Navbar />
             <div className='flex'>
                 <SideBar />

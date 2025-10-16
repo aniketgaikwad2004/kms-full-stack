@@ -37,50 +37,50 @@ const Hero = () => {
         {/* Left Content */}
         <div className="hero-content" ref={contentRef}>
           <div className="hero-badge">
-            🚀 Trusted by 50,000+ Students Worldwide
+            🚀 Trusted by 50,000+ Developers Worldwide
           </div>
           
           <h1 className="hero-title">
-            Learn <span className="gradient-text">Without Limits</span> 
+            Build <span className="gradient-text">Real Projects</span> 
             <br />
-            Start Your Journey Today
+            Start Your Coding Journey Today
           </h1>
           
           <p className="hero-description">
-            Join millions of learners who have transformed their careers with our 
-            industry-leading courses. Get hands-on experience with real-world projects 
-            and learn from expert instructors.
+            Join thousands of developers who have transformed their skills with our 
+            project-based learning platform. Get hands-on experience with real-world projects 
+            and learn from industry experts.
           </p>
            
           <SearchBar />
         </div>
 
-        {/* Right Student Photo */}
+        {/* Right Developer Photo */}
         <div className="hero-image" ref={imageRef}>
           <div className="image-container">
             <img 
               src={assets.student_hero}
-              alt="Happy Student Learning"
+              alt="Developer Working on Projects"
               className="student-photo"
             />
             
             {/* Floating Elements */}
             <div className="floating-card card-1">
-              <span className="card-icon">📚</span>
-              <span>Learning Progress</span>
-              <span className="card-progress">85%</span>
+              <span className="card-icon">💻</span>
+              <span>Projects Completed</span>
+              <span className="card-progress">24</span>
             </div>
             
             <div className="floating-card card-2">
               <span className="card-icon">🏆</span>
-              <span>Certificates Earned</span>
-              <span className="card-progress">12</span>
+              <span>Skills Mastered</span>
+              <span className="card-progress">15</span>
             </div>
             
             <div className="floating-card card-3">
               <span className="card-icon">⭐</span>
-              <span>Course Rating</span>
-              <span className="card-progress">4.9/5</span>
+              <span>Project Rating</span>
+              <span className="card-progress">4.8/5</span>
             </div>
           </div>
         </div>

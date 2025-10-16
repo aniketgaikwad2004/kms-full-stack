@@ -4,21 +4,30 @@ import { Purchase } from "../models/Purchase.js"
 import User from "../models/User.js"
 import stripe from "stripe"
 
-
-
 // Get User Data
 export const getUserData = async (req, res) => {
     try {
-
         const userId = req.auth.userId
-
         const user = await User.findById(userId)
 
         if (!user) {
             return res.json({ success: false, message: 'User Not Found' })
         }
 
-        res.json({ success: true, user })
+        // Return user data including role
+        res.json({ 
+            success: true, 
+            user: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                imageUrl: user.imageUrl,
+                role: user.role, // Added role field
+                enrolledCourses: user.enrolledCourses,
+                createdAt: user.createdAt,
+                updatedAt: user.updatedAt
+            }
+        })
 
     } catch (error) {
         res.json({ success: false, message: error.message })
@@ -27,12 +36,9 @@ export const getUserData = async (req, res) => {
 
 // Purchase Course 
 export const purchaseCourse = async (req, res) => {
-
     try {
-
         const { courseId } = req.body
         const { origin } = req.headers
-
 
         const userId = req.auth.userId
 
@@ -80,7 +86,6 @@ export const purchaseCourse = async (req, res) => {
 
         res.json({ success: true, session_url: session.url });
 
-
     } catch (error) {
         res.json({ success: false, message: error.message });
     }
@@ -88,9 +93,7 @@ export const purchaseCourse = async (req, res) => {
 
 // Users Enrolled Courses With Lecture Links
 export const userEnrolledCourses = async (req, res) => {
-
     try {
-
         const userId = req.auth.userId
 
         const userData = await User.findById(userId)
@@ -101,37 +104,29 @@ export const userEnrolledCourses = async (req, res) => {
     } catch (error) {
         res.json({ success: false, message: error.message })
     }
-
 }
 
 // Update User Course Progress
 export const updateUserCourseProgress = async (req, res) => {
-
     try {
-
         const userId = req.auth.userId
-
         const { courseId, lectureId } = req.body
 
         const progressData = await CourseProgress.findOne({ userId, courseId })
 
         if (progressData) {
-
             if (progressData.lectureCompleted.includes(lectureId)) {
                 return res.json({ success: true, message: 'Lecture Already Completed' })
             }
 
             progressData.lectureCompleted.push(lectureId)
             await progressData.save()
-
         } else {
-
             await CourseProgress.create({
                 userId,
                 courseId,
                 lectureCompleted: [lectureId]
             })
-
         }
 
         res.json({ success: true, message: 'Progress Updated' })
@@ -139,16 +134,12 @@ export const updateUserCourseProgress = async (req, res) => {
     } catch (error) {
         res.json({ success: false, message: error.message })
     }
-
 }
 
 // get User Course Progress
 export const getUserCourseProgress = async (req, res) => {
-
     try {
-
         const userId = req.auth.userId
-
         const { courseId } = req.body
 
         const progressData = await CourseProgress.findOne({ userId, courseId })
@@ -158,12 +149,10 @@ export const getUserCourseProgress = async (req, res) => {
     } catch (error) {
         res.json({ success: false, message: error.message })
     }
-
 }
 
 // Add User Ratings to Course
 export const addUserRating = async (req, res) => {
-
     const userId = req.auth.userId;
     const { courseId, rating } = req.body;
 

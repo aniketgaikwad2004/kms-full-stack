@@ -11,7 +11,7 @@ const Footer = () => {
         <img className='hidden md:block w-20 rounded-full' src={assets.logo} alt="logo" />
         <div className='hidden md:block h-7 w-px bg-gray-500/60'></div>
         <p className="py-4 text-center text-xs md:text-sm text-white">
-          Copyright 2025 © GreatStack. All Right Reserved.
+          Copyright 2025s <span className='text-1.3xl'>© Aparaitech.</span>All Right Reserved.
         </p>
       </div>
 

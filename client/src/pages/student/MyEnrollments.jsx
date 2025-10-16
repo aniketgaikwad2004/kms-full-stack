@@ -61,7 +61,7 @@ const MyEnrollments = () => {
                 <table className="md:table-auto table-fixed w-full overflow-hidden border mt-10">
                     <thead className="text-gray-900 border-b border-gray-500/20 text-sm text-left max-sm:hidden">
                         <tr>
-                            <th className="px-4 py-3 font-semibold truncate">Course</th>
+                            <th className="px-4 py-3 font-semibold truncate">Project</th>
                             <th className="px-4 py-3 font-semibold truncate max-sm:hidden">Duration</th>
                             <th className="px-4 py-3 font-semibold truncate max-sm:hidden">Completed</th>
                             <th className="px-4 py-3 font-semibold truncate">Status</th>

@@ -28,7 +28,7 @@ const Navbar = ({ bgColor }) => {
         <img
           src={assets.logo}
           alt="Logo"
-          className="w-28 lg:w-32 rounded-full"
+          className="w-20 lg:w-22 rounded-full"
         />
       </Link>
 
