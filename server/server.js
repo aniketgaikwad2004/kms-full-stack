@@ -10,57 +10,64 @@ import educatorRouter from './routes/educatorRoutes.js';
 import courseRouter from './routes/courseRoute.js';
 
 const startServer = async () => {
-  // 1️⃣ Connect to DB and Cloudinary
-  await connectDB();
-  await connectCloudinary();
+  try {
+    // 1️⃣ Connect to DB and Cloudinary
+    await connectDB();
+    await connectCloudinary();
 
-  const app = express();
+    const app = express();
 
-  // 2️⃣ CORS configuration (full fix)
-  const allowedOrigins = [
-    'http://localhost:5173', 
-    'https://lms-full-stack-client.vercel.app'
-  ];
+    // 2️⃣ CORS configuration - FIXED: Added localhost:5174
+    const allowedOrigins = [
+      'http://localhost:5173',
+      'http://localhost:5174', // ← ADD THIS LINE
+      'https://lms-full-stack-client.vercel.app'
+    ];
 
-  app.use((req, res, next) => {
-    const origin = req.headers.origin;
-    if (allowedOrigins.includes(origin)) {
-      res.header('Access-Control-Allow-Origin', origin);
-    }
-    res.header(
-      'Access-Control-Allow-Methods',
-      'GET, POST, PUT, DELETE, PATCH, OPTIONS'
+    app.use(
+      cors({
+        origin: function (origin, callback) {
+          // Allow requests with no origin (like mobile apps or curl)
+          if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+          } else {
+            callback(new Error('Not allowed by CORS'));
+          }
+        },
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+        allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'Authorization'],
+        credentials: true,
+      })
     );
-    res.header(
-      'Access-Control-Allow-Headers',
-      'Origin, X-Requested-With, Content-Type, Accept, Authorization'
-    );
-    res.header('Access-Control-Allow-Credentials', 'true');
 
-    // Handle preflight OPTIONS request
-    if (req.method === 'OPTIONS') return res.sendStatus(200);
-    next();
-  });
+    // 3️⃣ Clerk middleware
+    app.use(clerkMiddleware());
 
-  // 3️⃣ Clerk middleware
-  app.use(clerkMiddleware());
+    // 4️⃣ Webhooks (must come before express.json for raw body)
+    app.post('/stripe', express.raw({ type: 'application/json' }), stripeWebhooks);
+    app.post('/clerk', express.json(), clerkWebhooks);
 
-  // 4️⃣ Webhook routes (must handle raw body first)
-  app.post('/stripe', express.raw({ type: 'application/json' }), stripeWebhooks);
-  app.post('/clerk', express.json(), clerkWebhooks);
+    // 5️⃣ JSON middleware for normal routes
+    app.use(express.json());
 
-  // 5️⃣ JSON middleware for normal routes
-  app.use(express.json());
+    // 6️⃣ Routes
+    app.get('/', (req, res) => res.send('✅ API Working'));
+    app.use('/api/educator', educatorRouter);
+    app.use('/api/course', courseRouter);
+    app.use('/api/user', userRouter);
 
-  // 6️⃣ Routes
-  app.get('/', (req, res) => res.send('API Working'));
-  app.use('/api/educator', educatorRouter);
-  app.use('/api/course', courseRouter);
-  app.use('/api/user', userRouter);
+    // 7️⃣ Global error handler (optional)
+    app.use((err, req, res, next) => {
+      console.error('🔥 Server Error:', err.message);
+      res.status(500).json({ error: err.message });
+    });
 
-  // 7️⃣ Start server
-  const PORT = process.env.PORT || 5000;
-  app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
+    // 8️⃣ Start server
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+  } catch (error) {
+    console.error('❌ Failed to start server:', error);
+  }
 };
 
 // Start server
